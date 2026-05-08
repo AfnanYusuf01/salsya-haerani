@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>✨ Pesan Spesial Untuk Salsya Haerani</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="cover-active">
+
+<div id="progress-bar"></div>
+<div id="big-hug" class="big-hug-overlay">🫂</div>
+<canvas id="confetti-canvas" style="position:fixed; inset:0; pointer-events:none; z-index:10001;"></canvas>
+
+<!-- ═══════ COVER PAGE ═══════ -->
+<div class="cover-page" id="cover-page">
+  <div class="cover-img-frame">
+    <img src="image.png" alt="Salsya Real">
+  </div>
+  <div class="cover-title">Salsya Haerani</div>
+  <div class="cover-sub">UNTUKMU YANG SELALU SEMANGAT</div>
+  <button class="cover-btn" id="cover-btn">
+    <i class="fa-solid fa-envelope-open-text"></i> Buka Pesan Cintah
+  </button>
+</div>
+
+<!-- ═══════ BOTTOM NAVIGATION ═══════ -->
+<nav class="bottom-nav" id="bottom-nav">
+  <a href="#hero" class="nav-item active"><i class="fa-solid fa-house"></i><span>Sampul</span></a>
+  <a href="#nurse-power" class="nav-item"><i class="fa-solid fa-stethoscope"></i><span>Nurse</span></a>
+  <a href="#gallery" class="nav-item"><i class="fa-solid fa-face-grin-stars"></i><span>Chibi</span></a>
+  <a href="#timeline" class="nav-item"><i class="fa-solid fa-clock"></i><span>Jadwal</span></a>
+  <a href="#letter" class="nav-item"><i class="fa-solid fa-envelope"></i><span>Surat</span></a>
+</nav>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    document.querySelectorAll('.parallax-item').forEach(item => {
+      const speed = item.getAttribute('data-speed');
+      item.style.transform = `translateY(${scrolled * speed}px)`;
+    });
+  });
+
+  function createParallaxItems() {
+    const icons = ['💉', '🩺', '❤️', '✨', '🌸', '💊'];
+    const container = document.body;
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'parallax-item';
+      p.innerText = icons[Math.floor(Math.random() * icons.length)];
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 5000 + 'px';
+      p.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      p.setAttribute('data-speed', (Math.random() * 0.5 - 0.25).toFixed(2));
+      container.appendChild(p);
+    }
+  }
+  createParallaxItems();
+
+  // ===== VIRTUAL HUG IMPROVED =====
+  const hugBtn = document.getElementById('hug-trigger');
+  const bigHug = document.getElementById('big-hug');
+  
+  hugBtn.addEventListener('click', function(){
+    // Tampilkan Pelukan Raksasa
+    bigHug.classList.remove('fade-out');
+    bigHug.classList.add('show');
+    
+    // Suasana Confetti Hati
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const particles = [];
+    for(let i=0; i<40; i++){
+      particles.push({
+        x: window.innerWidth/2, y: window.innerHeight/2,
+        vx: (Math.random()-0.5)*20, vy: (Math.random()-0.5)*20,
+        size: 20+Math.random()*30, life: 1
+      });
+    }
+    
+    function anim(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      let alive = false;
+      particles.forEach(p => {
+        if(p.life > 0){
+          alive = true; p.x += p.vx; p.y += p.vy; p.life -= 0.015;
+          ctx.globalAlpha = p.life; ctx.font = p.size+'px serif';
+          ctx.fillText('❤️', p.x, p.y);
+        }
+      });
+      if(alive) requestAnimationFrame(anim);
+    }
+    anim();
+
+    // Hilangkan Pelukan Raksasa secara halus
+    setTimeout(() => {
+      bigHug.classList.add('fade-out');
+      setTimeout(() => { bigHug.classList.remove('show'); }, 800);
+    }, 1500);
+
+    hugBtn.innerHTML = "<i class='fa-solid fa-heart'></i> Pelukan Terkirim!";
+    setTimeout(() => { hugBtn.innerHTML = "<i class='fa-solid fa-hands-holding-heart'></i> Kirim Pelukan Virtual"; }, 3000);
+  });
+</script>
+
+<!-- ═══════ MAIN CONTENT ═══════ -->
+<div class="main-content" id="main-content" style="opacity:0; transition:1s;">
+
+  <!-- SECTION 1: HERO -->
+  <section class="section reveal" id="hero" style="text-align:center; padding-top:40px;">
+    <div class="reveal">
+      <div class="section-label">Apresiasi Spesial</div>
+      <div class="arch-frame">
+        <img src="image.png" alt="Bestie Hero">
+      </div>
+      <h1 class="section-title-script" style="margin-top:30px;">Salsya Haerani</h1>
+      <p style="font-size:0.9rem; color:var(--text-medium); letter-spacing:1px; margin-top:5px;">Semangat Dinasnya, Cintah! ✨</p>
+      <div class="divider"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: THE MEANING OF SALSYA ═══════ -->
+  <section class="section reveal-zoom" id="meaning" style="background: linear-gradient(180deg, var(--white), var(--pink-soft));">
+    <div class="section-label">Arti Nama</div>
+    <h2 class="section-title">Who is SALSYA?</h2>
+    <div class="acronym-wrap">
+      <div class="acronym-item reveal-left stagger-1">
+        <div class="acronym-letter">S</div>
+        <div class="acronym-text"><b>Smart</b> & Skillful in every way.</div>
+      </div>
+      <div class="acronym-item reveal-right stagger-2">
+        <div class="acronym-letter">A</div>
+        <div class="acronym-text"><b>Amazing</b> Nurse, caring for all.</div>
+      </div>
+      <div class="acronym-item reveal-left stagger-3">
+        <div class="acronym-letter">L</div>
+        <div class="acronym-text"><b>Loyal</b> Friend, always by my side.</div>
+      </div>
+      <div class="acronym-item reveal-right stagger-1">
+        <div class="acronym-letter">S</div>
+        <div class="acronym-text"><b>Strong</b> Heart, facing every shift.</div>
+      </div>
+      <div class="acronym-item reveal-left stagger-2">
+        <div class="acronym-letter">Y</div>
+        <div class="acronym-text"><b>Young</b> & full of radiant light.</div>
+      </div>
+      <div class="acronym-item reveal-right stagger-3">
+        <div class="acronym-letter">A</div>
+        <div class="acronym-text"><b>Adorable</b> Person, loved by everyone.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <svg class="wave-divider" viewBox="0 0 1440 320"><path d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,213.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+
+  <!-- SECTION 2: NURSE SUPERPOWERS (CARTOON 1) -->
+  <section class="section reveal-zoom" id="nurse-power">
+    <div class="section-label">Superpower.SYS</div>
+    <h2 class="section-title">Kekuatan Hebat Salsya</h2>
+    <div class="section-divider"></div>
+    
+    <div class="elegant-card reveal-left stagger-1">
+      <div class="cartoon-img">
+        <img src="kartun1.png" alt="Cartoon 1">
+      </div>
+      <h4 style="font-family:'Playfair Display'; margin-bottom:10px;">The Healing Touch</h4>
+      <p style="font-size:0.85rem; color:var(--text-medium);">Tangan dinginmu bukan cuma kasih obat, tapi kasih harapan buat pasien. Hebat banget!</p>
+    </div>
+
+    <div class="elegant-card reveal-right stagger-2">
+      <div class="cartoon-img">
+        <img src="kartun2.png" alt="Cartoon 2">
+      </div>
+      <h4 style="font-family:'Playfair Display'; margin-bottom:10px;">Infinite Stamina</h4>
+      <p style="font-size:0.85rem; color:var(--text-medium);">Dinas pagi atau malam, energinya gak pernah habis. Kamu itu manusia super, Bestie!</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DAILY STATS / BUBBLES -->
+  <section class="section" style="background:var(--pink-soft);">
+    <div class="section-label">Indikator Persahabatan</div>
+    <h2 class="section-title">Kenapa Kamu Spesial?</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; margin-top:30px;">
+      <div class="stat-bubble reveal"><span class="stat-val">100%</span><span class="stat-lab">Tulus</span></div>
+      <div class="stat-bubble reveal" style="animation-delay:0.3s;"><span class="stat-val">∞</span><span class="stat-lab">Bangga</span></div>
+      <div class="stat-bubble reveal" style="animation-delay:0.6s;"><span class="stat-val">99+</span><span class="stat-lab">Support</span></div>
+      <div class="stat-bubble reveal" style="animation-delay:0.9s;"><span class="stat-val">Cintah</span><span class="stat-lab">Sayang</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION: FUTURE DREAMS ═══════ -->
+  <section class="section reveal" id="dreams">
+    <div class="section-label">Masa Depan</div>
+    <h2 class="section-title">Harapan Untukmu</h2>
+    <div class="divider"></div>
+    <div class="compact-grid">
+      <div class="elegant-card reveal-zoom stagger-1" style="padding:15px;">
+        <i class="fa-solid fa-mug-hot fa-2x" style="color:var(--gold);"></i>
+        <h4 style="font-size:0.8rem; margin-top:10px; font-family:'Playfair Display';">Deep Talk</h4>
+        <p style="font-size:0.65rem; color:var(--text-medium);">Nongkrong & curhat seru setelah kamu lelah dinas pagi.</p>
+      </div>
+      <div class="elegant-card reveal-zoom stagger-2" style="padding:15px;">
+        <i class="fa-solid fa-hand-holding-heart fa-2x" style="color:var(--gold);"></i>
+        <h4 style="font-size:0.8rem; margin-top:10px; font-family:'Playfair Display';">Support System</h4>
+        <p style="font-size:0.65rem; color:var(--text-medium);">Selalu jadi orang pertama yang dukung semua mimpimu.</p>
+      </div>
+      <div class="elegant-card reveal-zoom stagger-3" style="padding:15px;">
+        <i class="fa-solid fa-spa fa-2x" style="color:var(--gold);"></i>
+        <h4 style="font-size:0.8rem; margin-top:10px; font-family:'Playfair Display';">Healing Day</h4>
+        <p style="font-size:0.65rem; color:var(--text-medium);">Manjain diri bareng (spa/salon) biar capeknya ilang!</p>
+      </div>
+      <div class="elegant-card reveal-zoom stagger-4" style="padding:15px;">
+        <i class="fa-solid fa-gem fa-2x" style="color:var(--gold);"></i>
+        <h4 style="font-size:0.8rem; margin-top:10px; font-family:'Playfair Display';">Sukses Bareng</h4>
+        <p style="font-size:0.65rem; color:var(--text-medium);">Tumbuh jadi wanita hebat & sukses sama-sama ya, Cintah!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: NURSE JOURNEY (CARTOON 3) -->
+  <section class="section" id="gallery">
+    <div class="section-label">Memory Archive</div>
+    <h2 class="section-title-script">Your Chibi Version</h2>
+    
+    <div class="elegant-card reveal">
+      <div class="cartoon-img">
+        <img src="kartun3.png" alt="Cartoon 3">
+      </div>
+      <p style="font-style:italic; font-size:0.85rem;">"Senyum perawat itu setengah dari kesembuhan." - Dan kamu punya senyum itu!</p>
+    </div>
+
+    <div class="elegant-card reveal">
+      <div class="cartoon-img" style="animation-delay:0.7s;">
+        <img src="kartun4.png" alt="Cartoon 4">
+      </div>
+      <p style="font-style:italic; font-size:0.85rem;">"Tetap bersinar meski hari terasa berat. Aku selalu ada buatmu, Cintah!"</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TIMELINE (SHIFT PAGI) -->
+  <section class="section reveal-left" id="timeline">
+    <div class="section-label">Daily.EXE</div>
+    <h2 class="section-title">Jadwal Tempur Salsya</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-time">07:00</div>
+        <div class="tl-content">Mulai operan shift, siapkan semangat baja! 🏥</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:00</div>
+        <div class="tl-content">Lagi sibuk-sibuknya bantu pasien, tetap fokus ya! 💉</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-time">12:00</div>
+        <div class="tl-content">Waktunya isi bensin! Makan yang banyak ya Cintah. 🍱</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-time">14:00</div>
+        <div class="tl-content">FINISH! Waktunya pulang dan istirahat cantik. 🏠</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-time">16:00</div>
+        <div class="tl-content">Bobo siang sebentar biar seger lagi. ✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: BESTIE REMINDERS (CHECKLIST) -->
+  <section class="section reveal" style="background:var(--white); border-radius:30px; margin:20px; border:1px dashed var(--gold-soft);">
+    <div class="section-label">Personal.REMINDER</div>
+    <h3 style="font-family:'Playfair Display'; text-align:center; margin-bottom:20px;">Self-Care Checklist</h3>
+    <div style="text-align:left; max-width:250px; margin:0 auto;">
+      <p style="margin-bottom:10px;"><i class="fa-solid fa-circle-check" style="color:var(--gold);"></i> Minum air putih 2 Liter</p>
+      <p style="margin-bottom:10px;"><i class="fa-solid fa-circle-check" style="color:var(--gold);"></i> Jangan nahan pipis (Bahaya!)</p>
+      <p style="margin-bottom:10px;"><i class="fa-solid fa-circle-check" style="color:var(--gold);"></i> Istirahatkan kaki setelah muter RS</p>
+      <p style="margin-bottom:10px;"><i class="fa-solid fa-circle-check" style="color:var(--gold);"></i> Senyum meski masker menutupi</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: LOVE LETTER -->
+  <section class="section reveal-zoom" id="letter">
+    <div class="section-label">Hati ke Hati</div>
+    <div class="section-title-script">Surat Buat Cintah Terhebat</div>
+    <div class="elegant-card reveal" style="padding:40px 30px;">
+      <p style="font-size:0.9rem; line-height:2.2; color:var(--text-medium); font-weight:300;">
+        Halo Salsya, <br><br>
+        Aku tau profesi perawat itu <span style="color:var(--gold); font-weight:600;">LUAR BIASA BERAT</span>. Capek fisik, capek hati, tapi kamu tetap bertahan. Aku bangga banget liat kamu pakai seragam itu (liat foto paling atas, keren banget kan?). <br><br>
+        Kalo nanti di RS kamu merasa lelah, buka halaman ini lagi ya. Liat kartun-kartun imut ini sebagai temanmu. <br><br>
+        Kerjamu itu mulia, Salsya. Membantu orang lain adalah ibadah terindah. Jadi, semangat terus sampai jam 2 siang nanti ya! <br><br>
+        <span style="font-family:'Great Vibes'; font-size:2rem; color:var(--gold);">Selalu ada buatmu, Cintah.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FINALE -->
+  <section class="section" style="text-align:center; padding-bottom:100px;">
+    <div class="reveal">
+      <div style="font-size:3rem; margin-bottom:20px; animation: floating 3s infinite;">🌸</div>
+      <h2 style="font-family:'Playfair Display'; margin-bottom:10px;">You've Got This!</h2>
+      <p style="opacity:0.6; margin-bottom:30px;">Mari kita taklukkan hari ini bersama.</p>
+      
+      <div id="hug-trigger" style="display:inline-block; margin-bottom: 20px; background: var(--pink-deep); color: white; padding: 12px 24px; border-radius: 50px; cursor: pointer; box-shadow: var(--shadow-soft);">
+        <i class="fa-solid fa-hands-holding-heart"></i> Kirim Pelukan Virtual
+      </div>
+      <br>
+      <button id="cta-btn" style="background:var(--gold); color:white; border:none; padding:15px 40px; border-radius:30px; font-weight:600; cursor:pointer; box-shadow:0 10px 20px rgba(184,134,11,0.2);">Kirim Semangat Balik 💫</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section style="padding:40px 20px; text-align:center; opacity:0.4; font-size:0.7rem; letter-spacing:2px;">
+    DEDICATED TO SALSYA HAERANI — THE BEST NURSE
+  </section>
+
+</div>
+
+<!-- MUSIC -->
+<button class="music-btn" id="music-btn"><i class="fa-solid fa-music"></i></button>
+<audio id="bg-music" src="music.mp3" loop></audio>
+
+<script>
+(function(){
+  const coverPage = document.getElementById('cover-page');
+  const coverBtn = document.getElementById('cover-btn');
+  const mainContent = document.getElementById('main-content');
+  const bottomNav = document.getElementById('bottom-nav');
+  const musicBtn = document.getElementById('music-btn');
+  const audio = document.getElementById('bg-music');
+  const ctaBtn = document.getElementById('cta-btn');
+  let isPlaying = false;
+
+  coverBtn.addEventListener('click', function(){
+    // Pastikan scroll berada di paling atas
+    window.scrollTo(0, 0);
+
+    // Putar musik SEGERA setelah klik (gesture user)
+    audio.play().then(() => {
+      isPlaying = true;
+    }).catch((err) => {
+      console.log("Autoplay ditahan browser, mencoba lagi...", err);
+      // Fallback: coba putar lagi jika gagal
+      isPlaying = false;
+    });
+
+    coverPage.classList.add('opened');
+    mainContent.style.opacity = '1';
+    bottomNav.classList.add('show');
+    musicBtn.style.display = 'flex';
+    
+    // Mulai Hujan Hati
+    startHeartShower();
+
+    setTimeout(() => { 
+      coverPage.style.display = 'none'; 
+      // Pastikan musik menyala jika tadi sempat gagal
+      if(!isPlaying) audio.play();
+    }, 1000);
+  });
+
+  musicBtn.addEventListener('click', function(){
+    if(isPlaying){ audio.pause(); } else { audio.play(); }
+    isPlaying = !isPlaying;
+  });
+
+  // Scroll Progress
+  window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById("progress-bar").style.width = scrolled + "%";
+  });
+
+  // ===== SCROLL REVEAL IMPROVED (MOBILE OPTIMIZED) =====
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { 
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { 
+    threshold: 0.05, // Memicu saat 5% elemen terlihat (bagus untuk mobile)
+    rootMargin: '0px 0px -50px 0px' // Memicu sedikit sebelum elemen masuk sepenuhnya
+  });
+  
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom').forEach(el => revealObs.observe(el));
+
+  // ===== COUNT-UP ANIMATION FOR NUMBERS =====
+  function animateStats() {
+    const stats = document.querySelectorAll('.stat-val');
+    stats.forEach(stat => {
+      const target = parseInt(stat.innerText);
+      if (isNaN(target)) return; // Skip if not a number (like "∞" or "Cintah")
+      
+      let count = 0;
+      const duration = 2000; // 2 seconds
+      const increment = target / (duration / 16);
+      
+      const updateCount = () => {
+        count += increment;
+        if (count < target) {
+          stat.innerText = Math.ceil(count) + (stat.innerText.includes('%') ? '%' : (stat.innerText.includes('+') ? '+' : ''));
+          requestAnimationFrame(updateCount);
+        } else {
+          stat.innerText = target + (stat.innerText.includes('%') ? '%' : (stat.innerText.includes('+') ? '+' : ''));
+        }
+      };
+      updateCount();
+    });
+  }
+
+  // Observe Stats Section
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        animateStats();
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  const statsSection = document.querySelector('.stat-bubble')?.parentElement;
+  if(statsSection) statsObs.observe(statsSection);
+
+  // Nav Active
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(scrollY >= (s.offsetTop - 300)) current = s.getAttribute('id'); });
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if(item.getAttribute('href').includes(current)) item.classList.add('active');
+    });
+  });
+
+  // Confetti
+  ctaBtn.addEventListener('click', function(){
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const emojis = ['🌸','✨','💉','🩺','💊','❤️','🏥'];
+    const particles = [];
+    for(let i=0; i<50; i++){
+      particles.push({
+        x: window.innerWidth/2, y: window.innerHeight/2,
+        vx: (Math.random()-0.5)*20, vy: -Math.random()*20-5,
+        emoji: emojis[Math.floor(Math.random()*emojis.length)],
+        size: 15+Math.random()*20, life: 1
+      });
+    }
+    function anim(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      let alive = false;
+      particles.forEach(p => {
+        if(p.life > 0){
+          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.life -= 0.015;
+          ctx.globalAlpha = p.life; ctx.font = p.size+'px serif';
+          ctx.fillText(p.emoji, p.x, p.y);
+        }
+      });
+      if(alive) requestAnimationFrame(anim);
+    }
+    anim();
+  });
+
+  // ===== HEART SHOWER LOGIC =====
+  function startHeartShower() {
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle';
+      heart.innerHTML = ['❤️', '💖', '🌸', '✨', '💕'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      document.body.appendChild(heart);
+      
+      // Hapus elemen setelah animasi selesai agar tidak berat
+      setTimeout(() => { heart.remove(); }, 5000);
+    }, 300);
+  }
+})();
+</script>
+</body>
+</html>
